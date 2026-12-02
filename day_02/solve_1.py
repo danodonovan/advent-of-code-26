@@ -25,6 +25,12 @@ def distance(start, end):
 
 for program in input:
     print(f"pattern: {program}")
+
+    # part 2: sort program
+    program = "".join(sorted(program, key=lambda x: pattern.index(x) or len(pattern), reverse=True))
+
+    print(f"sorted: {program}")
+
     d = 0
     for a, b in pairwise("r" + program):
         d += distance(a, b)
