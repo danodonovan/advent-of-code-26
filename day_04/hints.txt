@@ -1,0 +1,8 @@
+Hint 1: where the cost is. The small inefficiencies don't matter much. Those are the repeated "".join(repeat(...)), the ix in wildcard_indices list lookup, and is_match scanning the whole string. The real problem is that for each period you generate 6^k candidates, where k is the number of ? in the period. As the period grows, k grows with it, so the cost explodes exponentially. No small refactor of the inner loop will fix that.
+
+Hint 2: flip the question. You never need to guess what goes in a ? slot. Ask "could any period of length p work?" instead of "which period of length p works?". You only need the length, not the actual instructions.
+
+Hint 3: who prints position i? With a period of length p, barcode position i is always printed by instruction i % p. Group the barcode's positions by that value. What must be true of the known colours within one group for the period to be possible? What does a group of only ? tell you?
+
+Hint 4: the cost after the rewrite. Checking one period is then a single pass over the barcode. Doing that for each period from 1 upwards is at worst quadratic in the barcode length, with no dependence on how many ? there are. You can stop at the first period that passes. A period equal to the full length always passes, so the loop always ends.
+
